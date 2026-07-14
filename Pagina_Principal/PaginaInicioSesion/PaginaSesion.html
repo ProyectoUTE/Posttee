@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión | POSTTEE</title>
+  <link rel="stylesheet" href="PaginaSesion.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    /* Pequeño ajuste para el enlace de alternancia sin romper tu archivo CSS externo */
+    .toggle-form-container {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+    .toggle-form-container a {
+      color: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-card" aria-label="Inicio de sesión para alumnos">
+      <div class="form-panel">
+        <a class="brand" href="../PaginaInicio/Pagina de inicio.html" aria-label="Volver al inicio">
+          <span class="brand-icon"><i class="fa-solid fa-box-archive"></i></span>
+          <span>POSTTEE</span>
+        </a>
+
+        <div class="form-heading">
+          <span class="eyebrow" id="formEyebrow">Portal estudiantil</span>
+          <h1 id="formTitle">Iniciar sesión</h1>
+          <p id="formDescription">Accede con tu matrícula y correo institucional para usar el buzón digital.</p>
+        </div>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="field" id="correoField">
+            <label for="correo">Correo Institucional</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-id-card"></i>
+              <input
+                type="text"
+                id="correo"
+                name="correo"
+                autocomplete="username"
+                placeholder="Ej. matricula@ute.edu.mx"
+                required
+              />
+            </div>
+            <p class="field-message" id="correoMessage">Escribe tu correo institucional.</p>
+          </div>
+
+          <div class="field" id="contraseñaField">
+            <label for="contraseña">Contraseña</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input
+                type="password"
+                id="contraseña"
+                name="contraseña"
+                autocomplete="current-password"
+                placeholder="Escribe tu contraseña"
+                required
+              />
+            </div>
+            <p class="field-message" id="contraseñaMessage">Debes ingresar tu contraseña.</p>
+          </div>
+
+          <div class="field signup-field" id="confirmarContraseñaField">
+            <label for="confirmarContraseña">Confirmar contraseña</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-key"></i>
+              <input
+                type="password"
+                id="confirmarContraseña"
+                name="confirmarContraseña"
+                autocomplete="new-password"
+                placeholder="Repite tu contraseña"
+                required
+              />
+            </div>
+            <p class="field-message" id="confirmarContraseñaMessage">Vuelve a escribir tu contraseña.</p>
+          </div>
+
+          <button type="submit" id="loginButton" class="login-button" disabled>
+            <span id="buttonText">Iniciar sesión</span>
+            <i id="buttonIcon" class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <!-- Enlace interactivo para cambiar entre Iniciar Sesión y Registrarse -->
+          <div class="toggle-form-container">
+            <span id="toggleText">¿No tienes una cuenta?</span> 
+            <a id="toggleFormLink">Regístrate aquí</a>
+          </div>
+
+          <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="quick-links" aria-label="Enlaces rápidos">
+          <a href="../PaginaInicio/Pagina de inicio.html">
+            <i class="fa-solid fa-house"></i>
+            Inicio
+          </a>
+          <a href="../PaginaContacto/contacto.html">
+            <i class="fa-solid fa-circle-question"></i>
+            ¿Problemas para acceder?
+          </a>
+        </div>
+      </div>
+
+      <aside class="info-panel" aria-label="Beneficios de iniciar sesión">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+
+        <div class="info-content">
+          <span class="info-badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            Acceso institucional
+          </span>
+          <h2>Tu voz ayuda a mejorar la institución</h2>
+          <p>
+            Inicia sesión para crear reportes, consultar tickets y mantener una comunicación
+            más clara con la mesa directiva.
+          </p>
+
+          <div class="benefit-grid">
+            <article class="benefit-card">
+              <i class="fa-solid fa-ticket"></i>
+              <span>Reportes con folio</span>
+            </article>
+            <article class="benefit-card">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Seguimiento transparente</span>
+            </article>
+            <article class="benefit-card">
+              <i class="fa-solid fa-lock"></i>
+              <span>Comunicación segura</span>
+            </article>
+            <article class="benefit-card">
+              <i class="fa-solid fa-users"></i>
+              <span>Participación estudiantil</span>
+            </article>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const contraseña = document.getElementById('contraseña');
+    const confirmarContraseña = document.getElementById('confirmarContraseña');
+    const correo = document.getElementById('correo');
+    const loginButton = document.getElementById('loginButton');
+    const contraseñaField = document.getElementById('contraseñaField');
+    const correoField = document.getElementById('correoField');
+    const confirmarContraseñaField = document.getElementById('confirmarContraseñaField');
+    const contraseñaMessage = document.getElementById('contraseñaMessage');
+    const correoMessage = document.getElementById('correoMessage');
+    const confirmarContraseñaMessage = document.getElementById('confirmarContraseñaMessage');
+    const statusMessage = document.getElementById('statusMessage');
+    const loginCard = document.querySelector('.login-card');
+
+    const formTitle = document.getElementById('formTitle');
+    const formDescription = document.getElementById('formDescription');
+    const buttonText = document.getElementById('buttonText');
+    const buttonIcon = document.getElementById('buttonIcon');
+    const toggleText = document.getElementById('toggleText');
+    const toggleFormLink = document.getElementById('toggleFormLink');
+
+    const institutionalDomain = '@ute.edu.mx';
+
+    let currentMode = 'login';
+
+    function validateContraseña() {
+      const value = contraseña.value.trim();
+
+      if (!value) {
+        return {
+          valid: false,
+          message: 'Escribe tu contraseña.'
+        };
+      }
+
+      if (!/^(?=\S{6,12}$).+/.test(value)) {
+        return {
+          valid: false,
+          message: 'La contraseña debe tener entre 6 y 12 caracteres sin espacios.'
+        };
+      }
+
+      return {
+        valid: true,
+        message: 'Contraseña válida.'
+      };
+    }
+
+    function validateConfirmarContraseña() {
+      if (currentMode !== 'signup') {
+        return {
+          valid: true,
+          message: ''
+        };
+      }
+
+      const value = confirmarContraseña.value.trim();
+
+      if (!value) {
+        return {
+          valid: false,
+          message: 'Confirma tu contraseña.'
+        };
+      }
+
+      if (value !== contraseña.value.trim()) {
+        return {
+          valid: false,
+          message: 'Las contraseñas no coinciden.'
+        };
+      }
+
+      return {
+        valid: true,
+        message: 'Contraseñas coinciden.'
+      };
+    }
+
+    function validateCorreo() {
+      const value = correo.value.trim().toLowerCase();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!value) {
+        return {
+          valid: false,
+          message: 'Escribe tu correo institucional.'
+        };
+      }
+
+      if (!emailPattern.test(value)) {
+        return {
+          valid: false,
+          message: 'Escribe un correo con formato válido.'
+        };
+      }
+
+      if (!value.endsWith(institutionalDomain)) {
+        return {
+          valid: false,
+          message: 'El correo debe terminar en @ute.edu.mx.'
+        };
+      }
+
+      return {
+        valid: true,
+        message: 'Correo institucional válido.'
+      };
+    }
+
+    function setFieldState(field, messageElement, result) {
+      field.classList.toggle('is-valid', result.valid);
+      field.classList.toggle('is-invalid', !result.valid);
+      messageElement.textContent = result.message;
+    }
+
+    function updateFormState() {
+      const contraseñaResult = validateContraseña();
+      const correoResult = validateCorreo();
+      const confirmarContraseñaResult = validateConfirmarContraseña();
+
+      setFieldState(contraseñaField, contraseñaMessage, contraseñaResult);
+      setFieldState(correoField, correoMessage, correoResult);
+      setFieldState(confirmarContraseñaField, confirmarContraseñaMessage, confirmarContraseñaResult);
+
+      loginButton.disabled = !(contraseñaResult.valid && correoResult.valid && confirmarContraseñaResult.valid);
+      statusMessage.textContent = '';
+      statusMessage.className = 'status-message';
+    }
+
+    toggleFormLink.addEventListener('click', function() {
+      currentMode = currentMode === 'login' ? 'signup' : 'login';
+      loginCard.classList.toggle('is-signup', currentMode === 'signup');
+
+      if (currentMode === 'signup') {
+        formTitle.textContent = 'Crear cuenta';
+        formDescription.textContent = 'Registra tu correo institucional y contraseña para darte de alta.';
+        buttonText.textContent = 'Registrarse';
+        buttonIcon.className = 'fa-solid fa-user-plus';
+        toggleText.textContent = '¿Ya tienes una cuenta?';
+        toggleFormLink.textContent = 'Inicia sesión aquí';
+      } else {
+        formTitle.textContent = 'Iniciar sesión';
+        formDescription.textContent = 'Accede con tu correo institucional y contraseña para usar el buzón digital.';
+        buttonText.textContent = 'Iniciar sesión';
+        buttonIcon.className = 'fa-solid fa-arrow-right';
+        toggleText.textContent = '¿No tienes una cuenta?';
+        toggleFormLink.textContent = 'Regístrate aquí';
+      }
+
+      form.reset();
+      updateFormState();
+    });
+
+    contraseña.addEventListener('input', updateFormState);
+    confirmarContraseña.addEventListener('input', updateFormState);
+    correo.addEventListener('input', updateFormState);
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      updateFormState();
+
+      if (loginButton.disabled) {
+        statusMessage.textContent = 'Revisa los campos antes de continuar.';
+        statusMessage.className = 'status-message error';
+        return;
+      }
+
+      const inputContraseña = contraseña.value.trim();
+      const inputCorreo = correo.value.trim().toLowerCase();
+
+      let usuariosRegistrados = JSON.parse(localStorage.getItem('postteeUsuarios')) || [];
+
+      // Normalizar usuarios existentes para incluir campo `role` y crear cuenta admin por defecto
+      usuariosRegistrados = usuariosRegistrados.map(u => (u.role ? u : Object.assign({}, u, { role: 'alumno' })));
+
+      // Semillas de administracion (usar solo en entorno local). Cambia credenciales en produccion.
+      const adminEmail = 'admin@ute.edu.mx';
+      const adminPass = 'Admin123';
+      const superAdminEmail = 'superadmin@ute.edu.mx';
+      const superAdminPass = 'Super123';
+      const existeAdmin = usuariosRegistrados.some(u => u.correo === adminEmail && u.role === 'admin');
+      if (!existeAdmin) {
+        usuariosRegistrados.push({ correo: adminEmail, contraseña: adminPass, role: 'admin' });
+      }
+
+      const existeSuperAdmin = usuariosRegistrados.some(u => u.correo === superAdminEmail && u.role === 'superadmin');
+      if (!existeSuperAdmin) {
+        usuariosRegistrados.push({ correo: superAdminEmail, contraseña: superAdminPass, role: 'superadmin' });
+      }
+
+      localStorage.setItem('postteeUsuarios', JSON.stringify(usuariosRegistrados));
+
+      if (currentMode === 'signup') {
+        const usuarioExiste = usuariosRegistrados.some(user => user.correo === inputCorreo);
+
+        if (usuarioExiste) {
+          statusMessage.textContent = 'Este correo ya se encuentra registrado.';
+          statusMessage.className = 'status-message error';
+          return;
+        }
+
+        usuariosRegistrados.push({ correo: inputCorreo, contraseña: inputContraseña, role: 'alumno' });
+        localStorage.setItem('postteeUsuarios', JSON.stringify(usuariosRegistrados));
+
+        loginButton.disabled = true;
+        statusMessage.textContent = 'Cuenta creada con éxito. Cambiando a inicio de sesión...';
+        statusMessage.className = 'status-message success';
+
+        setTimeout(function() {
+          toggleFormLink.click();
+        }, 1500);
+
+      } else {
+        const usuarioValido = usuariosRegistrados.find(user => user.correo === inputCorreo && user.contraseña === inputContraseña);
+
+        if (!usuarioValido) {
+          statusMessage.textContent = 'Credenciales no encontradas. Regístrate si eres un nuevo usuario.';
+          statusMessage.className = 'status-message error';
+          return;
+        }
+
+        loginButton.disabled = true;
+        loginButton.classList.add('is-loading');
+        loginButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Validando acceso...</span>';
+        statusMessage.textContent = '';
+
+        setTimeout(function () {
+          const usuarioSesion = {
+            correo: inputCorreo,
+            role: usuarioValido.role || 'alumno',
+            fechaAcceso: new Date().toISOString()
+          };
+
+          // Guardar info de sesión
+          sessionStorage.setItem('postteeAlumno', JSON.stringify(usuarioSesion));
+          localStorage.setItem('postteeAlumno', JSON.stringify(usuarioSesion));
+          statusMessage.textContent = 'Sesión iniciada correctamente.';
+          statusMessage.className = 'status-message success';
+
+          setTimeout(function () {
+            // Si existe un parámetro de redirect, manejar flujo continuo para alumnos
+            const params = new URLSearchParams(window.location.search);
+            const redirectTarget = params.get('redirect');
+
+            if (usuarioSesion.role === 'superadmin') {
+              window.location.href = '../SuperAdmin/PaginaSuperAdmin.html';
+            } else if (usuarioSesion.role === 'admin') {
+              // Siempre redirigir administradores al panel de reportes
+              window.location.href = '../Admin/PaginaAdmin.html';
+            } else if (redirectTarget === 'crear-reporte') {
+              // Flujo continuo: volver al formulario de creación de reporte
+              window.location.href = '../PaginaReporte/PaginaReporte.html';
+            } else {
+              window.location.href = '../PaginaInicio/Pagina de inicio.html';
+            }
+          }, 900);
+        }, 900);
+      }
+    });
+
+    updateFormState();
+
+    // Mostrar aviso si venimos redirigidos para crear un reporte
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const redirectTarget = params.get('redirect');
+      if (redirectTarget === 'crear-reporte' && !sessionStorage.getItem('postteeAlumno')) {
+        statusMessage.textContent = 'Debes iniciar sesión para crear un reporte. Serás redirigido al formulario después de iniciar sesión.';
+        statusMessage.className = 'status-message info';
+        // Llevar foco al correo para facilitar el login
+        correo.focus();
+      }
+    })();
+  </script>
+</body>
+</html>

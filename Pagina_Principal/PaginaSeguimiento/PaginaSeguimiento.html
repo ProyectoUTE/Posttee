@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento - POSTTEE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="PaginaSeguimiento.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo-section">
+                <i class="fas fa-clipboard-list logo-icon" style="color: #6366f1; font-size: 1.5rem; margin-right: 8px;"></i>
+                <span class="logo-text">POSTTEE</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../PaginaInicio/Pagina de inicio.html" class="nav-link" target="_blank">Inicio</a></li>
+                <li><a href="../PaginaSeguimiento/PaginaSeguimiento.html" class="nav-link active" target="_blank" rel="noopener noreferrer">Seguimiento</a></li>
+                <li><a href="../PaginaContacto/contacto.html" class="nav-link">Contacto</a></li>
+                <li><a href="../PaginaAcercaDe/acerca de.html" class="nav-link">Acerca de</a></li>
+                <li><a href="../PaginaInicioSesion/PaginaSesion.html" class="nav-link">Iniciar sesión</a></li>
+            </ul>
+            <a class="btn-primary" id="btnreporte" href="../PaginaReporte/PaginaReporte.html">Crear reporte</a>
+        </div>
+    </nav>
+
+    <section class="seguimiento-container">
+        <div class="seguimiento-header">
+            <h2><i class="fas fa-history"></i> Historial y Seguimiento de Reportes</h2>
+            <p>Consulta el estado en tiempo real de los problemas reportados a la institución.</p>
+        </div>
+        
+        <div class="search-container">
+    <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="ticketSearchInput" placeholder="Busca por número de ticket o asunto... (Ej: TK-12345)">
+    </div>
+    <div class="search-filters">
+        <button class="btn-filter active" data-filter="all">Todos</button>
+        <button class="btn-filter" data-filter="Pendiente">Pendientes</button>
+        <button class="btn-filter" data-filter="En Proceso">En Proceso</button>
+        <button class="btn-filter" data-filter="Resuelto">Resueltos</button>
+    </div> <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+        <button id="clearAllBtn" class="btn-danger-action" style="margin-left: auto;"> 
+        <i class="fas fa-trash-alt"></i> Limpiar Historial
+    </button>
+    </div>
+</div>
+
+<div id="noResultsMessage" class="no-results" style="display: none;">
+    <i class="fas fa-search-minus"></i>
+    <p>No se encontraron reportes que coincidan con tu búsqueda.</p>
+</div>
+
+        <div class="reportes-grid" id="reportesGrid">
+            <div class="reporte-card">
+                <div class="card-top">
+                    <span class="ticket-tag">#TK-12345</span>
+                    <span class="status-badge en-proceso">En Proceso</span>
+                </div>
+                <h3>Problema con la conexión Wi-Fi en el aula 101</h3>
+                <p class="reporte-meta"><strong><i class="far fa-calendar"></i> Fecha:</strong> 15 de junio de 2026</p>
+                <p class="reporte-meta"><strong><i class="fas fa-map-marker-alt"></i> Ubicación:</strong> Docencia 3, Piso 1</p>
+                <p class="reporte-desc">El punto de acceso parpadea en rojo y los dispositivos no se pueden autenticar en la red de estudiantes.</p>
+                
+                <div class="evidencia-preview-container">
+                    <small><strong>Evidencia:</strong></small>
+                    <div class="preview-thumbnail">
+                        <i class="fas fa-image"></i> Ver archivo adjunto
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+<script src="PaginaSeguimiento.js" defer></script>
+</html>

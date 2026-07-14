@@ -1,0 +1,16 @@
+<tag></tag> es una etiqueta
+<ol></ol> es una lista ordenada
+<ul></ul> es una lista desordenada, se usa principalmente para barras de navegacion.
+<li></li> list item, se usa adentro de las listas ordenadas y desordenadas.
+
+ENLACES
+<a href="">"el nombre"</a> es un enlace para poder juntar los diferentes archivos html o alguna pagina existente.
+se le agrega  un atributo llamado target="_blank" para que el enlace se abra en otra pagina.
+se usa el atributo title="", para mostrar informacion, se usa generalmente en imagenes, enlaces o botones.
+
+<input type="email" required> se usa para obligar al usuario a ingresar los datos solicitados
+<name> se usa para enviar al servidor el nombre de ese input para que lo identifique
+<placeholder> se visualiza en el input para dar un ejemplo de lo que el usuario puede escribir
+
+1:57:00
+

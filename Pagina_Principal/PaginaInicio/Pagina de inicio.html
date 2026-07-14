@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSTTEE - Sistema de Reportes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Paginadeinicio.css">
+</head>
+<body>
+
+    <!-- 1. NAVBAR PREMIUM -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo-section">
+                <div class="logo-icon"><i class="fas fa-box-archive"></i></div>
+                <span class="logo-text">POSTTEE</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../PaginaInicio/Pagina de inicio.html" class="nav-link active">Inicio</a></li>
+                <li><a href="../PaginaSeguimiento/PaginaSeguimiento.html" class="nav-link" target="_blank">Seguimiento</a></li>
+                <li><a href="../PaginaContacto/contacto.html" class="nav-link" target="_blank">Contacto</a></li>
+                <li><a href="../PaginaAcercaDe/acerca de.html" class="nav-link" target="_blank">Acerca de</a></li>
+                <li>
+                    <div class="user-dropdown" id="userDropdown">
+                        <button type="button" id="userDropdownButton" class="user-toggle" aria-expanded="false" aria-haspopup="true">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userDropdownLabel">Iniciar sesión</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </button>
+                        <div class="user-dropdown-menu" id="userDropdownMenu" hidden>
+                            <div class="user-dropdown-item user-email" id="userDropdownEmail">
+                                <i class="fas fa-envelope"></i>
+                                <span>Correo: <strong>matricula@ute.edu.mx</strong></span>
+                            </div>
+                            <a href="../PaginaSeguimiento/PaginaSeguimiento.html" class="user-dropdown-item" id="userDropdownReports">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span>Ver mis reportes</span>
+                            </a>
+                            <button type="button" class="user-dropdown-item user-logout" id="userDropdownLogout">
+                                <i class="fas fa-right-from-bracket"></i>
+                                <span>Cerrar sesión</span>
+                            </button>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <a id="btnreporte" href="../PaginaReporte/PaginaReporte.html" class="btn-nav">Crear Reporte</a>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION (BIENVENIDA CREATIVA) -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-graduation-cap"></i> Canales de Comunicación Institucional</span>
+            <h1>Tu voz transforma nuestro <span class="gradient-text">entorno digital</span></h1>
+            <p>POSTTEE es la plataforma inteligente para reportar incidencias de infraestructura, fallas técnicas o enviar sugerencias de manera rápida, segura y transparente.</p>
+            
+            <div class="hero-actions">
+                <a id="btnreporte-hero" href="../PaginaReporte/PaginaReporte.html" class="btn-action btn-main">
+                    <i class="fas fa-plus-circle"></i> Iniciar un Reporte
+                </a>
+                <a href="../PaginaSeguimiento/PaginaSeguimiento.html" class="btn-action btn-secondary">
+                    <i class="fas fa-magnifying-glass"></i> Consultar Ticket
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <!-- Ilustración abstracta moderna hecha con puros CSS Blobs -->
+            <div class="blob-container">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="card-floating">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>Reportes 100% Anónimos</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. CÓMO FUNCIONA (TARJETAS INFORMATIVAS) -->
+    <section class="steps-section">
+        <div class="section-header">
+            <h2>¿Cómo funciona el <span class="gradient-text">Buzón Digital</span>?</h2>
+            <p>Gestiona tus reportes en tres sencillos pasos sin complicaciones.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-icon-box bg-indigo">
+                    <i class="fas fa-pen-to-square"></i>
+                </div>
+                <h3>1. Redacta</h3>
+                <p>Describe la situación, selecciona la categoría (infraestructura o servicios) y adjunta una evidencia fotográfica si es necesario.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon-box bg-teal">
+                    <i class="fas fa-ticket"></i>
+                </div>
+                <h3>2. Obtén tu Ticket</h3>
+                <p>El sistema generará un código único e inviolable. Descarga tu comprobante en PDF para mantener el control completo.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon-box bg-purple">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>3. Monitorea</h3>
+                <p>Ingresa al panel de seguimiento y observa en tiempo real si tu reporte está en proceso, asignado o resuelto por la administración.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FOOTER -->
+    <footer class="main-footer">
+        <p>&copy; 2026 POSTTEE. Todos los derechos reservados.</p>
+    </footer>
+    <script src="../script.js"></script>
+    <script>
+        const userDropdownButton = document.getElementById('userDropdownButton');
+        const userDropdownMenu = document.getElementById('userDropdownMenu');
+        const userDropdownLabel = document.getElementById('userDropdownLabel');
+        const userDropdownEmail = document.getElementById('userDropdownEmail');
+        const userDropdownReports = document.getElementById('userDropdownReports');
+        const userDropdownLogout = document.getElementById('userDropdownLogout');
+
+        function closeDropdown() {
+            userDropdownButton.setAttribute('aria-expanded', 'false');
+            userDropdownMenu.hidden = true;
+        }
+
+        function toggleDropdown() {
+            const isOpen = userDropdownMenu.hidden === false;
+            if (isOpen) {
+                closeDropdown();
+            } else {
+                userDropdownButton.setAttribute('aria-expanded', 'true');
+                userDropdownMenu.hidden = false;
+            }
+        }
+
+        function setUserState() {
+            const sessionData = sessionStorage.getItem('postteeAlumno') || localStorage.getItem('postteeAlumno');
+            if (!sessionData) {
+                userDropdownLabel.textContent = 'Iniciar sesión';
+                userDropdownButton.onclick = () => {
+                    window.location.href = '../PaginaInicioSesion/PaginaSesion.html';
+                };
+                userDropdownEmail.hidden = true;
+                userDropdownReports.hidden = true;
+                userDropdownLogout.hidden = true;
+                userDropdownMenu.hidden = true;
+                return;
+            }
+
+            const user = JSON.parse(sessionData);
+            const matricula = user.correo.split('@')[0] || 'Alumno';
+            userDropdownLabel.textContent = `👤 Alumno: ${matricula}`;
+            userDropdownButton.onclick = toggleDropdown;
+            userDropdownEmail.hidden = false;
+            userDropdownEmail.querySelector('strong').textContent = user.correo;
+            userDropdownReports.hidden = false;
+            userDropdownLogout.hidden = false;
+            userDropdownMenu.hidden = true;
+        }
+
+        document.addEventListener('click', (event) => {
+            if (!document.getElementById('userDropdown').contains(event.target)) {
+                closeDropdown();
+            }
+        });
+
+        userDropdownLogout.addEventListener('click', () => {
+            sessionStorage.removeItem('postteeAlumno');
+            localStorage.removeItem('postteeAlumno');
+            window.location.reload();
+        });
+
+        setUserState();
+    </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Objetivo general
+Desarrollar un Buzón Digital Participativo como plataforma web institucional que establezca un canal de comunicación formal, ágil y anónimo entre el alumnado y la mesa directiva, permitiendo la recepción, categorización y seguimiento transparente de reportes mediante un sistema de folio único, con el fin de reducir la brecha comunicativa y garantizar que cada inquietud reciba atención y respuesta oportuna.

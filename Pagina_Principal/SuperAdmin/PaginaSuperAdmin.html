@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Admin | POSTTEE</title>
+  <link rel="stylesheet" href="../PaginaInicioSesion/PaginaSesion.css" />
+  <link rel="stylesheet" href="../Admin/PaginaAdmin.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+<body>
+  <div class="admin-app" role="application">
+    <aside class="sidebar" aria-label="Barra lateral de super administrador">
+      <a class="brand" href="../PaginaInicio/Pagina de inicio.html" aria-label="Ir a inicio">
+        <span class="brand-icon"><i class="fa-solid fa-box-archive"></i></span>
+        <span>POSTTEE</span>
+      </a>
+
+      <div class="admin-info">
+        <div class="admin-avatar" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></div>
+        <div>
+          <div class="admin-name">Super admin</div>
+          <div class="admin-role">Gestion de usuarios</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Navegacion principal">
+        <a class="nav-item active" href="PaginaSuperAdmin.html"><i class="fa-solid fa-users-gear"></i> Usuarios</a>
+        <a class="nav-item" href="../Admin/PaginaAdmin.html"><i class="fa-solid fa-list-check"></i> Reportes</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="logout-button"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesion</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <h1 class="page-title">Panel de Super Administrador</h1>
+      </header>
+
+      <section class="users-section" aria-label="Gestion de usuarios">
+        <h2 class="section-title">Gestion de usuarios</h2>
+
+        <div class="users-grid">
+          <div class="users-list table-wrap">
+            <table class="users-table" id="usersTable">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Rol</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Filas generadas por JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="users-sidebar">
+            <h3>Crear administrador</h3>
+            <form id="createAdminForm">
+              <label for="adminEmail">Correo institucional</label>
+              <input id="adminEmail" type="email" placeholder="nuevo.admin@ute.edu.mx" required />
+
+              <label for="adminPass">Contrasena</label>
+              <input id="adminPass" type="password" placeholder="Admin123" required />
+
+              <button type="submit" class="login-button">Crear administrador</button>
+            </form>
+            <p class="hint">Los administradores solo gestionan reportes. La gestion de usuarios queda reservada para super admin.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const sessionRaw = sessionStorage.getItem('postteeAlumno') || localStorage.getItem('postteeAlumno');
+    const sessionUser = sessionRaw ? JSON.parse(sessionRaw) : null;
+
+    if (!sessionUser || sessionUser.role !== 'superadmin') {
+      window.location.replace('../PaginaInicioSesion/PaginaSesion.html');
+    }
+
+    const USERS_KEY = 'postteeUsuarios';
+    const usersTableBody = document.querySelector('#usersTable tbody');
+    const createAdminForm = document.getElementById('createAdminForm');
+    const protectedSuperAdmin = 'superadmin@ute.edu.mx';
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+    }
+
+    function saveUsers(list) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(list));
+    }
+
+    function roleLabel(role) {
+      const labels = {
+        superadmin: 'Super admin',
+        admin: 'Admin',
+        alumno: 'Alumno'
+      };
+      return labels[role] || 'Alumno';
+    }
+
+    function renderUsersTable() {
+      const users = getUsers();
+      usersTableBody.innerHTML = '';
+
+      if (users.length === 0) {
+        usersTableBody.innerHTML = '<tr><td colspan="3" class="no-data">No hay usuarios registrados.</td></tr>';
+        return;
+      }
+
+      for (const user of users) {
+        const role = user.role || 'alumno';
+        const isProtected = user.correo === protectedSuperAdmin;
+        const roleAction = role === 'admin'
+          ? `<button class="btn-demote" data-email="${user.correo}">Cambiar a alumno</button>`
+          : `<button class="btn-promote" data-email="${user.correo}">Cambiar a admin</button>`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${user.correo}</td>
+          <td>${roleLabel(role)}</td>
+          <td>
+            ${isProtected ? '<span class="small">Cuenta protegida</span>' : roleAction}
+            ${isProtected ? '' : `<button class="btn-delete" data-email="${user.correo}">Eliminar</button>`}
+          </td>
+        `;
+        usersTableBody.appendChild(tr);
+      }
+
+      document.querySelectorAll('.btn-promote').forEach(button => {
+        button.addEventListener('click', event => changeRole(event.currentTarget.dataset.email, 'admin'));
+      });
+
+      document.querySelectorAll('.btn-demote').forEach(button => {
+        button.addEventListener('click', event => changeRole(event.currentTarget.dataset.email, 'alumno'));
+      });
+
+      document.querySelectorAll('.btn-delete').forEach(button => {
+        button.addEventListener('click', event => {
+          const email = event.currentTarget.dataset.email;
+          if (confirm(`Eliminar usuario ${email}?`)) {
+            deleteUser(email);
+          }
+        });
+      });
+    }
+
+    function changeRole(email, newRole) {
+      const users = getUsers();
+      const index = users.findIndex(user => user.correo === email);
+      if (index === -1 || users[index].correo === protectedSuperAdmin) return;
+
+      users[index].role = newRole;
+      saveUsers(users);
+      renderUsersTable();
+    }
+
+    function deleteUser(email) {
+      if (email === protectedSuperAdmin) return;
+
+      const users = getUsers().filter(user => user.correo !== email);
+      saveUsers(users);
+      renderUsersTable();
+    }
+
+    createAdminForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+      const password = document.getElementById('adminPass').value.trim();
+
+      if (!email || !password) return;
+
+      const users = getUsers();
+      if (users.some(user => user.correo === email)) {
+        alert('El usuario ya existe.');
+        return;
+      }
+
+      users.push({ correo: email, contraseña: password, role: 'admin' });
+      saveUsers(users);
+      createAdminForm.reset();
+      renderUsersTable();
+      alert('Administrador creado.');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      sessionStorage.removeItem('postteeAlumno');
+      localStorage.removeItem('postteeAlumno');
+      window.location.href = '../PaginaInicio/Pagina de inicio.html';
+    });
+
+    renderUsersTable();
+  </script>
+</body>
+</html>

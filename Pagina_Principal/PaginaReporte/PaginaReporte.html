@@ -1,0 +1,424 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Reporte - POSTTEE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="PaginaReporte.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        // Bloquear acceso directo: si no existe sesión, redirigir a login con retorno
+        (function(){
+            try {
+                const sesion = sessionStorage.getItem('postteeAlumno') || localStorage.getItem('postteeAlumno');
+                if (!sesion) {
+                    // Redirigir a la página de inicio de sesión indicando la intención
+                    const loginUrl = '../PaginaInicioSesion/PaginaSesion.html?redirect=crear-reporte';
+                    window.location.replace(loginUrl);
+                }
+            } catch (e) {
+                // En caso de error, redirigir también para evitar acceso no autorizado
+                window.location.replace('../PaginaInicioSesion/PaginaSesion.html?redirect=crear-reporte');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-clipboard-list"></i>
+                <span>POSTTEE</span>
+            </div>
+            
+            <div class="progress-indicator">
+                <div class="step" id="step-1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Tipo</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step-2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Detalles</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step-3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Ubicación</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step-4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Archivos</div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="fas fa-lightbulb"></i>
+                <p>Completa cada sección para crear un reporte detallado y útil</p>
+            </div>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Crear Reporte de Problema</h1>
+                <p class="subtitle">Ayúdanos a resolver problemas de forma rápida y eficiente</p>
+            </div>
+
+            <form id="reportForm" class="form-container">
+                <!-- Sección 1: Tipo de Problema -->
+                <section class="form-section active" id="section-1">
+                    <div class="section-header">
+                        <h2><i class="fas fa-list"></i> Selecciona el Tipo de Problema</h2>
+                        <span class="section-number">1 de 4</span>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label class="radio-card" for="tipo-infraestructura">
+                            <input type="radio" id="tipo-infraestructura" name="tipoproblema" 
+                                   value="infraestructura" required>
+                            <div class="radio-card-content">
+                                <i class="fas fa-server"></i>
+                                <span class="radio-title">Infraestructura</span>
+                                <span class="radio-desc">Problemas con servicios básicos, edificación,  tecnología, etc.</span>
+                            </div>
+                        </label>
+
+                        <label class="radio-card" for="tipo-servicios">
+                            <input type="radio" id="tipo-servicios" name="tipoproblema" 
+                                   value="servicios" required>
+                            <div class="radio-card-content">
+                                <i class="fas fa-cogs"></i>
+                                <span class="radio-title">Servicios</span>
+                                <span class="radio-desc">Problemas de aplicaciones y servicios</span>
+                            </div>
+                        </label>
+
+                        <label class="radio-card" for="tipo-seguridad">
+                            <input type="radio" id="tipo-seguridad" name="tipoproblema" 
+                                   value="seguridad" required>
+                            <div class="radio-card-content">
+                                <i class="fas fa-shield-alt"></i>
+                                <span class="radio-title">Seguridad</span>
+                                <span class="radio-desc">Incidentes y alertas de seguridad</span>
+                            </div>
+                        </label>
+
+                        <label class="radio-card" for="tipo-otros">
+                            <input type="radio" id="tipo-otros" name="tipoproblema" 
+                                   value="otros" required>
+                            <div class="radio-card-content">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span class="radio-title">Otros</span>
+                                <span class="radio-desc">Otros tipos de problemas</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Sección 2: Detalles del Problema -->
+                <section class="form-section" id="section-2">
+                    <div class="section-header">
+                        <h2><i class="fas fa-pen-to-square"></i> Detalles del Problema</h2>
+                        <span class="section-number">2 de 4</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="asunto" class="label-with-counter">
+                            <span>Asunto del Problema</span>
+                            <span class="counter"><span id="asunto-count">0</span>/100</span>
+                        </label>
+                        <input type="text" id="asunto" name="asunto" maxlength="100" 
+                               placeholder="Escribe un título corto y descriptivo..." required>
+                        <small class="help-text">Un resumen conciso del problema</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description" class="label-with-counter">
+                            <span>Descripción Detallada</span>
+                            <span class="counter"><span id="description-count">0</span>/500</span>
+                        </label>
+                        <textarea id="description" name="description" maxlength="500" rows="6"
+                                  placeholder="Describe en detalle qué está ocurriendo, cuándo comenzó, y qué acciones has intentado..."></textarea>
+                        <small class="help-text">Proporciona todos los detalles relevantes que puedan ayudar a resolver el problema</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prioridad">Nivel de Prioridad</label>
+                        <select id="prioridad" name="prioridad" required>
+                            <option value="">Selecciona un nivel</option>
+                            <option value="bajo">🟢 Bajo - No afecta operaciones</option>
+                            <option value="medio">🟡 Medio - Afecta parcialmente</option>
+                            <option value="alto">🔴 Alto - Problema crítico</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Sección 3: Detalles Adicionales (Dinámico según tipo) -->
+                <section class="form-section" id="section-3">
+                    
+                    <!-- INFRAESTRUCTURA -->
+                    <div id="details-infraestructura" class="details-container" style="display:none;">
+                        <div class="section-header">
+                            <h2><i class="fas fa-server"></i> Detalles de Infraestructura</h2>
+                            <span class="section-number">3 de 4</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="infra-ubicacion">Ubicación Física</label>
+                            <input type="text" id="infra-ubicacion" name="ubicacion" 
+                                   placeholder="Ej: Rectoria, Docencia 3, Laboratorio de Cómputo..." 
+                                   data-required="infraestructura">
+                            <small class="help-text">Indica la ubicación exacta del problema</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="infra-piso">Piso/Nivel Afectado</label>
+                            <input type="text" id="infra-piso" name="piso" 
+                                   placeholder="Ej: Planta alta, primero piso, etc..." 
+                                   data-required="infraestructura">
+                            <small class="help-text">Nombre o descripción del piso/nivel afectado</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="infra-tipo">Tipo de Infraestructura</label>
+                            <select id="infra-tipo" name="tipo-infraestructura" data-required="infraestructura">
+                                <option value="">Selecciona un tipo</option>
+                                <option value="mobiliario">Mobiliario</option>
+                                <option value="internet">Internet</option>
+                                <option value="instalaciones">Instalaciones</option>
+                                <option value="refrigeracion">Aire acondicionado</option>
+                                <option value="areas-comunes">Áreas comunes</option>
+                                <option value="otro">Otro tipo de infraestructura</option>
+                            </select>
+                            <small class="help-text">¿Qué tipo de infraestructura está afectado?</small>
+                        </div>
+                    </div>
+
+                    <!-- SERVICIOS -->
+                    <div id="details-servicios" class="details-container" style="display:none;">
+                        <div class="section-header">
+                            <h2><i class="fas fa-cogs"></i> Detalles del Servicio</h2>
+                            <span class="section-number">3 de 4</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serv-nombre">Nombre del Servicio</label>
+                            <input type="text" id="serv-nombre" name="servicio-nombre" 
+                                   placeholder="Ej: Email, Sistema de Reportes, CRM..." 
+                                   data-required="servicios">
+                            <small class="help-text">¿Qué servicio está presentando problemas?</small>
+                        </div><div class="form-group">
+                            <label for="serv-url">URL o Endpoint (opcional si no aplica)</label>
+                            <input type="text" id="serv-url" name="servicio-url" 
+                                   placeholder="Ej: https://app.empresa.com/reportes">
+                            <small class="help-text">Dirección o ruta del servicio afectado</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serv-funcionalidad">Funcionalidad Afectada</label>
+                            <input type="text" id="serv-funcionalidad" name="servicio-funcionalidad" 
+                                   placeholder="Ej: Login, Búsqueda, Exportar datos..." 
+                                   data-required="servicios">
+                            <small class="help-text">¿Qué función específica no funciona?</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serv-impacto">Severidad del Impacto</label>
+                            <select id="serv-impacto" name="servicio-severidad" data-required="servicios">
+                                <option value="">Selecciona un nivel</option>
+                                <option value="completa">Servicio completamente inoperativo</option>
+                                <option value="parcial">Servicio parcialmente inoperativo</option>
+                                <option value="degradado">Servicio degradado (lento)</option>
+                            </select>
+                            <small class="help-text">¿Cuál es el nivel de afectación?</small>
+                        </div>
+                    </div>
+                    <!-- SEGURIDAD -->
+                    <div id="details-seguridad" class="details-container" style="display:none;">
+                        <div class="section-header">
+                            <h2><i class="fas fa-shield-alt"></i> Detalles de Seguridad</h2>
+                            <span class="section-number">3 de 4</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="seg-tipo-incidente">Tipo de Incidente</label>
+                            <select id="seg-tipo-incidente" name="seguridad-tipo-incidente" data-required="seguridad">
+                                <option value="">Selecciona un tipo</option>
+                                <option value="intrusion">Intento de intrusion</option>
+                                <option value="malware">Malware detectado</option>
+                                <option value="phishing">Ataque de phishing</option>
+                                <option value="credenciales">Fuga de credenciales</option>
+                                <option value="ddos">Ataque DDoS</option>
+                                <option value="vulnerabilidad">Vulnerabilidad detectada</option>
+                                <option value="otro">Otro incidente de seguridad</option>
+                            </select>
+                            <small class="help-text">Tipo de incidente de seguridad</small>
+                        </div>
+
+                        <div class="form-group">
+                             <label for="seg-descripcion">Describe lo que sucedió:</label>
+                             <textarea id="seg-descripcion" name="seguridad-descripcion" 
+                                    placeholder="Cuéntanos qué pasó... (Ej: No podía acceder a mi correo, vi un mensaje extraño, la contraseña no funciona...)" 
+                                    rows="4"
+                                    data-required="seguridad"></textarea>
+                             <small class="help-text">Describe con el mayor detalle posible</small>
+                         </div>
+
+                        <div class="form-group">
+                            <label for="seg-ubicacion">¿Dónde ocurrió?</label>
+                             <select id="seg-ubicacion" name="seguridad-ubicacion" data-required="seguridad">
+                                 <option value="">Selecciona una opción</option>
+                                 <option value="mi-pc">En mi computadora/laptop</option>
+                                 <option value="mi-telefono">En mi teléfono o tablet</option>
+                                 <option value="app-online">En una aplicación o sitio web</option>
+                                 <option value="red">En la red de la institución</option>
+                                 <option value="correo">En mi correo electrónico</option>
+                                 <option value="otro">Otro lugar</option>
+                             </select>
+                             <small class="help-text">¿Dónde ocurrió el incidente de seguridad?</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="seg-nivel-riesgo">Nivel de Riesgo</label>
+                            <select id="seg-nivel-riesgo" name="seguridad-nivel-riesgo" data-required="seguridad">
+                                <option value="">Selecciona un nivel</option>
+                                <option value="bajo">🟢 Bajo - Riesgo mínimo</option>
+                                <option value="medio">🟡 Medio - Riesgo moderado</option>
+                                <option value="alto">🔴 Alto - Riesgo crítico</option>
+                            </select>
+                            <small class="help-text">Nivel de riesgo de seguridad</small>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label for="seg-datos-comprometidos">
+                                <input type="checkbox" id="seg-datos-comprometidos" 
+                                       name="seguridad-datos-comprometidos">
+                                <span>Hay datos potencialmente comprometidos</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- OTROS -->
+                    <div id="details-otros" class="details-container" style="display:none;">
+                        <div class="section-header">
+                            <h2><i class="fas fa-question-circle"></i> Detalles Adicionales</h2>
+                            <span class="section-number">3 de 4</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otros-categoria">Categoría del Problema</label>
+                            <input type="text" id="otros-categoria" name="otros-categoria" 
+                                   placeholder="Ej: Licencias, Políticas, Procedimientos..." 
+                                   data-required="otros">
+                            <small class="help-text">Categoriza el tipo de problema</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otros-ubicacion">Ubicación o Área Afectada</label>
+                            <input type="text" id="otros-ubicacion" name="otros-ubicacion" 
+                                   placeholder="Ej: Departamento de RRHH, Oficina Principal..." 
+                                   data-required="otros">
+                            <small class="help-text">Dónde se presenta el problema</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otros-responsable">Tu nombre (Opcional)</label>
+                            <input type="text" id="otros-responsable" name="otros-responsable" 
+                                   placeholder="Tu nombre o identificación de estudiante">
+                            <small class="help-text">Para que podamos contactarte si necesitamos información adicional</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otros-impacto">Impacto Estimado</label>
+                            <select id="otros-impacto" name="otros-impacto" data-required="otros">
+                                <option value="">Selecciona una opción</option>
+                                <option value="bajo">Bajo - Problema menor</option>
+                                <option value="medio">Medio - Problema significativo</option>
+                                <option value="alto">Alto - Problema crítico</option>
+                            </select>
+                            <small class="help-text">¿Cuál es el nivel de impacto?</small>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Sección 4: Archivos Adjuntos -->
+                <section class="form-section" id="section-4">
+                    <div class="section-header">
+                        <h2><i class="fas fa-paperclip"></i> Archivos Adjuntos</h2>
+                        <span class="section-number">4 de 4</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="archivos">Adjuntar Archivos (Opcional)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="archivos" name="archivos" accept=".pdf,.txt,.jpg,.jpeg,.png,.doc,.docx" multiple>
+                            <div class="file-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Arrastra archivos aquí o haz clic para seleccionar</p>
+                                <small>Máximo 10MB por archivo - PDF, TXT, imágenes o documentos (Puedes agregar múltiples archivos)</small>
+                            </div>
+                        </div>
+                        <div class="file-list" id="file-list" style="display: none;">
+                            <div class="file-list-header">
+                                <h4><i class="fas fa-check-circle"></i> Archivos cargados:</h4>
+                            </div>
+                            <ul id="file-items-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label for="confirmacion">
+                            <input type="checkbox" id="confirmacion" name="confirmacion" required>
+                            <span>Confirmo que la información proporcionada es correcta y completa</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Botones de navegación -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <button type="button" class="btn btn-primary" id="nextBtn">
+                        Siguiente <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                        <i class="fas fa-paper-plane"></i> Enviar Reporte
+                    </button>
+                </div>
+            </form>
+
+            <!-- Mensaje de éxito -->
+            <div class="success-message" id="successMessage" style="display: none;">
+                <i class="fas fa-check-circle"></i>
+                <h3>¡Reporte Enviado Exitosamente!</h3>
+                <p>Tu reporte ha sido registrado y será atendido pronto.</p>
+                <p class="ticket-number">Número de ticket: <strong id="ticketNumber"></strong></p>
+                <div class="success-actions">
+                    <button type="button" class="btn btn-primary" id="downloadPdfBtn">
+                        <i class="fas fa-download"></i> Descargar PDF
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="newReportBtn">
+                        <i class="fas fa-plus"></i> Crear Otro Reporte
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="PaginaReporte.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

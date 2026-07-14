@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin | POSTTEE</title>
+  <!-- Reutilizamos variables y estilos base del login para mantener consistencia -->
+  <link rel="stylesheet" href="../PaginaInicioSesion/PaginaSesion.css" />
+  <link rel="stylesheet" href="PaginaAdmin.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+<body>
+  <div class="admin-app" role="application">
+    <aside class="sidebar" aria-label="Barra de navegación lateral">
+      <a class="brand" href="../PaginaInicio/Pagina de inicio.html" aria-label="Ir a inicio">
+        <span class="brand-icon"><i class="fa-solid fa-box-archive"></i></span>
+        <span>POSTTEE</span>
+      </a>
+
+      <div class="admin-info">
+        <div class="admin-avatar" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></div>
+        <div>
+          <div class="admin-name" id="adminName">Administrador</div>
+          <div class="admin-role">Panel de reportes</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="logout-button"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <h1 class="page-title">Dashboard de Administración de Reportes</h1>
+        <div class="top-actions">
+          <label class="filter-label">Filtrar por estatus:</label>
+          <select id="filterStatus" aria-label="Filtrar reportes por estatus">
+            <option value="all">Todos</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En Proceso">En Proceso</option>
+            <option value="Resuelto">Resuelto</option>
+            <option value="Rechazado">Rechazado</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Estadísticas rápidas">
+        <article class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+          <div class="stat-body">
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-label">Total de reportes</div>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="stat-body">
+            <div class="stat-value" id="pendingCount">0</div>
+            <div class="stat-label">Pendientes</div>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-check-circle"></i></div>
+          <div class="stat-body">
+            <div class="stat-value" id="resolvedCount">0</div>
+            <div class="stat-label">Resueltos</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="reports-section">
+        <h2 class="section-title">Lista de reportes</h2>
+        <div class="table-wrap">
+          <table class="reports-table" id="reportsTable" aria-describedby="tableDesc">
+            <caption id="tableDesc">Listado de reportes enviados por alumnos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Folio</th>
+                <th scope="col">Matrícula</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Título / Resumen</th>
+                <th scope="col">Estatus</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Filas generadas por JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal de gestión -->
+  <div id="manageModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" role="document">
+      <header class="modal-header">
+        <h3 id="modalTitle">Gestionar reporte</h3>
+        <button id="closeModal" class="modal-close" aria-label="Cerrar ventana"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+
+      <form id="manageForm">
+        <div class="modal-row">
+          <label for="modalFolio">Folio</label>
+          <input id="modalFolio" type="text" readonly aria-readonly="true" />
+        </div>
+
+        <div class="modal-row">
+          <label for="modalMatricula">Matrícula</label>
+          <input id="modalMatricula" type="text" readonly />
+        </div>
+
+        <div class="modal-row">
+          <label for="modalFecha">Fecha</label>
+          <input id="modalFecha" type="text" readonly />
+        </div>
+
+        <div class="modal-row">
+          <label for="modalTitulo">Título / Resumen</label>
+          <textarea id="modalTitulo" rows="3" readonly></textarea>
+        </div>
+
+        <div class="modal-row">
+          <label for="modalStatus">Estatus</label>
+          <select id="modalStatus" required>
+            <option>Pendiente</option>
+            <option>En Proceso</option>
+            <option>Resuelto</option>
+            <option>Rechazado</option>
+          </select>
+        </div>
+
+        <div class="modal-row">
+          <label for="modalComentario">Comentario / Retroalimentación</label>
+          <textarea id="modalComentario" rows="5" placeholder="Agrega retroalimentación para el alumno"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="saveChanges" class="login-button">
+            <span id="saveText">Guardar Cambios</span>
+            <i id="saveIcon" class="fa-solid fa-floppy-disk"></i>
+          </button>
+          <button type="button" id="cancelBtn" class="secondary-button">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const sessionRaw = sessionStorage.getItem('postteeAlumno') || localStorage.getItem('postteeAlumno');
+    const sessionUser = sessionRaw ? JSON.parse(sessionRaw) : null;
+
+    if (!sessionUser || !['admin', 'superadmin'].includes(sessionUser.role)) {
+      window.location.replace('../PaginaInicioSesion/PaginaSesion.html');
+    }
+
+    if (sessionUser?.role === 'superadmin') {
+      document.getElementById('adminName').textContent = 'Super admin';
+    }
+
+    // Los reportes reales se comparten con el formulario y seguimiento.
+    const STORAGE_KEY = 'reportesInstitucionales';
+    let reportes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    const tbody = document.querySelector('#reportsTable tbody');
+    const totalCount = document.getElementById('totalCount');
+    const pendingCount = document.getElementById('pendingCount');
+    const resolvedCount = document.getElementById('resolvedCount');
+    const filterStatus = document.getElementById('filterStatus');
+
+    function normalizeStatus(status) {
+      if (status === 'En proceso') return 'En Proceso';
+      return status || 'Pendiente';
+    }
+
+    function getReportKey(reporte) {
+      return reporte.ticket || reporte.folio || String(reporte.id || '');
+    }
+
+    function getReportDate(reporte) {
+      return reporte.fecha || reporte.timestamp || 'Sin fecha';
+    }
+
+    function getReportTitle(reporte) {
+      return reporte.titulo || reporte.asunto || 'Reporte sin asunto';
+    }
+
+    function getReportSummary(reporte) {
+      return reporte.resumen || reporte.descripcion || reporte.ubicacionResumen || 'Sin descripcion registrada.';
+    }
+
+    function getReportStatus(reporte) {
+      return normalizeStatus(reporte.estatus || reporte.estado);
+    }
+
+    function renderStats() {
+      totalCount.textContent = reportes.length;
+      pendingCount.textContent = reportes.filter(r => getReportStatus(r) === 'Pendiente').length;
+      resolvedCount.textContent = reportes.filter(r => getReportStatus(r) === 'Resuelto').length;
+    }
+
+    function badgeHtml(estatus) {
+      const cls = {
+        'Pendiente': 'badge badge-pending',
+        'En Proceso': 'badge badge-progress',
+        'Resuelto': 'badge badge-resolved',
+        'Rechazado': 'badge badge-rejected'
+      }[estatus] || 'badge';
+      return `<span class="${cls}" aria-label="Estatus ${estatus}">${estatus}</span>`;
+    }
+
+    function renderTable(filter = 'all') {
+      tbody.innerHTML = '';
+      const rows = reportes
+        .filter(r => filter === 'all' ? true : getReportStatus(r) === filter)
+        .sort((a,b)=> new Date(b.timestamp || b.fecha || 0) - new Date(a.timestamp || a.fecha || 0));
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="no-data">No hay reportes para mostrar.</td></tr>';
+        return;
+      }
+
+      for (const r of rows) {
+        const tr = document.createElement('tr');
+        const key = getReportKey(r);
+        const status = getReportStatus(r);
+        tr.innerHTML = `
+          <td>${key}</td>
+          <td>${r.matricula || 'anonimo'}</td>
+          <td>${getReportDate(r)}</td>
+          <td><strong>${getReportTitle(r)}</strong><div class="small">${getReportSummary(r)}</div></td>
+          <td>${badgeHtml(status)}</td>
+          <td><button class="manage-btn" data-key="${key}">Gestionar</button></td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      // attach handlers
+      document.querySelectorAll('.manage-btn').forEach(btn => btn.addEventListener('click', (e)=>{
+        openModal(e.currentTarget.dataset.key);
+      }));
+    }
+
+    // Modal logic
+    const modal = document.getElementById('manageModal');
+    const closeModalBtn = document.getElementById('closeModal');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const saveBtn = document.getElementById('saveChanges');
+    const saveText = document.getElementById('saveText');
+    const saveIcon = document.getElementById('saveIcon');
+
+    const modalFolio = document.getElementById('modalFolio');
+    const modalMatricula = document.getElementById('modalMatricula');
+    const modalFecha = document.getElementById('modalFecha');
+    const modalTitulo = document.getElementById('modalTitulo');
+    const modalStatus = document.getElementById('modalStatus');
+    const modalComentario = document.getElementById('modalComentario');
+
+    let activeKey = null;
+
+    function openModal(key) {
+      activeKey = key;
+      const r = reportes.find(x=> getReportKey(x) === key);
+      if (!r) return;
+      modalFolio.value = getReportKey(r);
+      modalMatricula.value = r.matricula || 'anonimo';
+      modalFecha.value = getReportDate(r);
+      modalTitulo.value = `${getReportTitle(r)} - ${getReportSummary(r)}`;
+      modalStatus.value = getReportStatus(r);
+      modalComentario.value = r.comentario || '';
+
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.add('open');
+      modal.querySelector('#modalStatus').focus();
+    }
+
+    function closeModal() {
+      modal.setAttribute('aria-hidden', 'true');
+      modal.classList.remove('open');
+      activeKey = null;
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+
+    saveBtn.addEventListener('click', function(){
+      if (!activeKey) return;
+      // Simular carga igual que en login
+      saveBtn.disabled = true;
+      const original = saveBtn.innerHTML;
+      saveBtn.classList.add('is-loading');
+      saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Guardando...</span>';
+
+      setTimeout(()=>{
+        const idx = reportes.findIndex(x=> getReportKey(x) === activeKey);
+        if (idx !== -1) {
+          reportes[idx].estatus = modalStatus.value;
+          reportes[idx].estado = modalStatus.value;
+          reportes[idx].comentario = modalComentario.value.trim();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(reportes));
+        }
+        renderStats();
+        renderTable(filterStatus.value);
+        saveBtn.classList.remove('is-loading');
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = original;
+        closeModal();
+      }, 900);
+    });
+
+    // Filter handler
+    filterStatus.addEventListener('change', ()=> renderTable(filterStatus.value));
+
+    // Logout (simulado)
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      // limpiar sesión y volver al inicio
+      sessionStorage.removeItem('postteeAlumno');
+      window.location.href = '../PaginaInicio/Pagina de inicio.html';
+    });
+
+    // Inicializar
+    renderStats();
+    renderTable();
+  </script>
+</body>
+</html>

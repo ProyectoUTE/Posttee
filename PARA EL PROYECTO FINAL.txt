@@ -1,0 +1,1 @@
+Lo que todavía falta para que sea “proyecto completo”, no solo demo: base de datos real, autenticación segura, almacenamiento real de adjuntos y sincronización entre dispositivos. Para exposición escolar, ya está en un mínimo presentable.

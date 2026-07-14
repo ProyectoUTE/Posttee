@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto | POSTTEE</title>
+  <link rel="stylesheet" href="contacto.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-container">
+      <a class="logo-section" href="../PaginaInicio/Pagina de inicio.html" aria-label="Ir al inicio de POSTTEE">
+        <div class="logo-icon"><i class="fa-solid fa-box-archive"></i></div>
+        <span class="logo-text">POSTTEE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="../PaginaInicio/Pagina de inicio.html" class="nav-link">Inicio</a>
+        <a href="../PaginaSeguimiento/PaginaSeguimiento.html" class="nav-link">Seguimiento</a>
+        <a href="../PaginaContacto/contacto.html" class="nav-link active">Contacto</a>
+        <a href="../PaginaAcercaDe/acerca de.html" class="nav-link">Acerca de</a>
+        <a href="../PaginaInicioSesion/PaginaSesion.html" class="nav-link">Iniciar sesión</a>
+      </nav>
+
+      <a href="../PaginaReporte/PaginaReporte.html" class="btn-nav">Crear reporte</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <div class="hero-content">
+        <span class="hero-badge">
+          <i class="fa-solid fa-headset"></i>
+          Atención y apoyo institucional
+        </span>
+        <h1>Contacto</h1>
+        <p>
+          Esta página es el canal directo para dudas, aclaraciones o apoyo relacionado con POSTTEE.
+          Si tienes preguntas sobre tus reportes, problemas con un ticket o comentarios generales,
+          escríbenos y la mesa directiva te responderá lo antes posible.
+        </p>
+      </div>
+    </section>
+
+    <section class="info-cards" aria-label="Información de contacto">
+      <article class="info-card">
+        <div class="icon-wrap"><i class="fa-solid fa-envelope"></i></div>
+        <h2>Correo institucional</h2>
+        <p>contacto@posttee.edu.mx</p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon-wrap"><i class="fa-regular fa-clock"></i></div>
+        <h2>Horario de atención</h2>
+        <p>Lunes a viernes<br />8:00 a.m. - 4:00 p.m.</p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon-wrap"><i class="fa-solid fa-location-dot"></i></div>
+        <h2>Ubicación</h2>
+        <p>Mesa directiva<br />Área administrativa</p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon-wrap"><i class="fa-solid fa-hourglass-half"></i></div>
+        <h2>Tiempo de respuesta</h2>
+        <p>24 a 48 horas hábiles</p>
+      </article>
+    </section>
+
+    <section class="contact-layout">
+      <div class="form-panel">
+        <div class="section-heading">
+          <span class="section-kicker">Formulario</span>
+          <h2>Envíanos un mensaje</h2>
+          <p>Completa los datos y la mesa directiva recibirá tu solicitud para darle seguimiento.</p>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required />
+            </div>
+
+            <div class="field">
+              <label for="correo">Correo</label>
+              <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="tipo">Tipo de consulta</label>
+              <select id="tipo" name="tipo" required>
+                <option value="">Selecciona una opción</option>
+                <option value="duda-general">Duda general</option>
+                <option value="problema-reporte">Problema con reporte</option>
+                <option value="seguimiento-ticket">Seguimiento de ticket</option>
+                <option value="sugerencia">Sugerencia</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ticket">Número de ticket <span>(opcional)</span></label>
+              <input type="text" id="ticket" name="ticket" placeholder="Ej. TK-12345" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="6"
+              placeholder="Escribe tu mensaje aquí..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fa-regular fa-paper-plane"></i>
+            Enviar mensaje
+          </button>
+
+          <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="support-panel" aria-label="Ayuda rápida">
+        <article class="note-card">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>
+            <h3>¿Necesitas reportar algo nuevo?</h3>
+            <p>
+              Para registrar una incidencia de infraestructura, servicios o seguridad,
+              usa la página de
+              <a href="../PaginaReporte/PaginaReporte.html">Crear reporte</a>.
+            </p>
+          </div>
+        </article>
+
+        <article class="note-card">
+          <i class="fa-solid fa-magnifying-glass-chart"></i>
+          <div>
+            <h3>¿Ya tienes un ticket?</h3>
+            <p>
+              Para revisar el estado de un reporte existente, entra a la página de
+              <a href="../PaginaSeguimiento/PaginaSeguimiento.html">Seguimiento</a>.
+            </p>
+          </div>
+        </article>
+
+        <article class="note-card accent-card">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <h3>Comunicación segura</h3>
+            <p>
+              La información que compartas será tratada con confidencialidad y usada
+              únicamente para atender tu consulta.
+            </p>
+          </div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <p>&copy; 2026 POSTTEE. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const nombre = contactForm.nombre.value.trim();
+      const correo = contactForm.correo.value.trim();
+      const tipo = contactForm.tipo.value;
+      const mensaje = contactForm.mensaje.value.trim();
+
+      if (!nombre || !correo || !tipo || !mensaje) {
+        formMessage.textContent = 'Por favor completa todos los campos obligatorios antes de enviar.';
+        formMessage.className = 'form-message error';
+        return;
+      }
+
+      formMessage.textContent = 'Tu mensaje fue registrado correctamente.';
+      formMessage.className = 'form-message success';
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Dependencias y resultados de compilación (si se usa React/Vite después)
+node_modules/
+dist/
+
+# Variables y secretos locales
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+*.log
+*.tmp
+~$*
